@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AL LORD STORE — شحن الألعاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#F5F0E8;
+  --black:#111;
+  --lime:#C8FF00;
+  --orange:#FF5500;
+  --white:#fff;
+  --card-shadow:4px 4px 0 var(--black);
+  --card-shadow-lg:6px 6px 0 var(--black);
+}
+html,body{min-height:100%;background:var(--bg);font-family:'Cairo',sans-serif;overflow-x:hidden;}
+
+/* GRID BG */
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,0,0,0.04)1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.04)1px,transparent 1px);
+  background-size:40px 40px;}
+
+/* MARQUEE */
+.marquee{background:var(--black);padding:8px 0;overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--lime);}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite;}
+.marquee-inner span{margin:0 16px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;color:#fff;}
+.mg{color:var(--lime);}.mo{color:var(--orange);}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;
+  background:var(--bg);border-bottom:2px solid var(--black);position:relative;z-index:50;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;display:flex;align-items:center;gap:8px;color:var(--black);text-decoration:none;}
+.logo-icon{background:var(--lime);border-radius:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--black);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-wa{background:var(--black);color:var(--lime);font-family:'Cairo',sans-serif;font-weight:900;font-size:13px;
+  padding:8px 14px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:5px;}
+.nav-badge{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:2px;color:#666;}
+
+/* HERO */
+.hero{padding:28px 20px 24px;position:relative;z-index:5;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.launch-badge{background:var(--black);color:var(--lime);font-family:'Bebas Neue',sans-serif;letter-spacing:3px;
+  font-size:12px;padding:6px 16px;border-radius:20px;margin-bottom:20px;display:inline-block;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,22vw,150px);line-height:.86;color:var(--black);margin-bottom:16px;}
+.hero-title .hi{color:var(--orange);}
+.hero-title .ou{-webkit-text-stroke:2px var(--black);color:transparent;}
+.hero-sub{font-size:15px;color:#555;margin-bottom:28px;max-width:380px;line-height:2;}
+
+/* COUNTDOWN */
+.cd-wrap{background:var(--black);border-radius:14px;padding:18px 20px;display:inline-flex;align-items:center;gap:2px;
+  margin-bottom:24px;border:2px solid var(--lime);box-shadow:5px 5px 0 var(--lime);width:100%;max-width:360px;justify-content:center;}
+.cd-unit{text-align:center;padding:0 10px;}
+.cd-unit+.cd-unit{border-right:1px solid rgba(255,255,255,0.12);}
+.cd-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,10vw,52px);color:var(--lime);line-height:1;display:block;}
+.cd-label{font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:2px;font-family:'Bebas Neue',sans-serif;display:block;margin-top:2px;}
+.cd-sep{font-size:28px;color:var(--orange);font-family:'Bebas Neue',sans-serif;line-height:1;margin-bottom:16px;}
+
+/* CTA */
+.cta-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:24px;width:100%;}
+.btn-lime{background:var(--lime);color:var(--black);font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;
+  padding:16px 32px;border-radius:10px;border:2px solid var(--black);cursor:pointer;box-shadow:var(--card-shadow);
+  text-decoration:none;display:inline-block;transition:transform .1s,box-shadow .1s;flex:1;max-width:200px;text-align:center;}
+.btn-lime:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black);}
+.btn-orange{background:var(--orange);color:#fff;font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;
+  padding:16px 32px;border-radius:10px;border:2px solid var(--black);cursor:pointer;box-shadow:var(--card-shadow);
+  text-decoration:none;display:inline-block;transition:transform .1s,box-shadow .1s;flex:1;max-width:200px;text-align:center;}
+.btn-orange:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black);}
+
+/* FEATURES BAR */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;width:100%;margin:0 auto 8px;}
+.feat{background:var(--white);border:2px solid var(--black);border-radius:8px;padding:10px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:2px 2px 0 var(--black);}
+.feat-icon{font-size:18px;}
+.feat-txt{font-size:11px;color:#222;font-weight:700;text-align:center;}
+
+/* SECTION */
+.section{padding:36px 16px;position:relative;z-index:5;}
+.sec-head{text-align:center;margin-bottom:24px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,11vw,72px);color:var(--black);line-height:1;}
+.sec-title span{color:var(--orange);}
+.sec-sub{font-size:13px;color:#666;margin-top:4px;}
+
+/* GAMES GRID */
+.games-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:540px;margin:0 auto;}
+@media(min-width:580px){.games-grid{grid-template-columns:repeat(2,1fr);max-width:720px;}}
+@media(min-width:900px){.games-grid{grid-template-columns:repeat(3,1fr);max-width:960px;}}
+
+/* GAME CARD */
+.gcard{background:var(--white);border:2.5px solid var(--black);border-radius:14px;overflow:hidden;
+  box-shadow:var(--card-shadow);display:flex;flex-direction:column;}
+.gcard-img{position:relative;height:200px;overflow:hidden;}
+.gcard-img img{width:100%;height:100%;object-fit:cover;}
+.gcard-plat{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.78);color:var(--lime);
+  font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:1px;padding:4px 10px;border-radius:20px;}
+.gcard-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;
+  font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:1px;padding:3px 8px;border-radius:20px;}
+.gcard-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px;}
+.gcard-name{font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;color:var(--black);}
+.gcard-desc{font-size:13px;color:#666;line-height:1.7;}
+.gcard-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{background:var(--bg);border:1.5px solid var(--black);border-radius:4px;font-size:11px;padding:3px 9px;font-weight:700;color:#333;}
+.gcard-btns{display:flex;gap:8px;margin-top:auto;padding-top:4px;}
+.gbtn-main{flex:1;background:var(--black);color:var(--lime);border:none;border-radius:8px;padding:12px;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:13px;cursor:pointer;box-shadow:2px 2px 0 var(--lime);}
+.gbtn-main:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--lime);}
+.gbtn-sec{flex:1;background:var(--white);color:var(--black);border:2px solid var(--black);border-radius:8px;padding:12px;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;cursor:pointer;box-shadow:2px 2px 0 var(--black);}
+.gbtn-sec:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black);}
+
+/* COMING SOON STRIP */
+.more-strip{text-align:center;padding:24px 16px;font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,7vw,48px);color:var(--black);letter-spacing:2px;}
+.more-strip span{color:var(--orange);}
+
+/* PREVIEW SECTION */
+.preview-sec{background:var(--black);padding:32px 16px;position:relative;z-index:5;}
+.preview-sec .sec-title{color:var(--white);}
+.preview-sec .sec-title span{color:var(--lime);}
+.preview-switch{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;}
+.psw-btn{background:rgba(255,255,255,0.08);color:#fff;font-family:'Cairo',sans-serif;font-weight:700;
+  font-size:15px;padding:12px 20px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.2);cursor:pointer;}
+.psw-btn.active{background:var(--lime);color:var(--black);border-color:var(--lime);}
+.preview-frame{border-radius:12px;overflow:hidden;border:3px solid var(--lime);box-shadow:6px 6px 0 var(--lime);max-width:680px;margin:0 auto;}
+.preview-frame img{width:100%;height:auto;display:none;}
+.preview-frame img.active{display:block;}
+
+/* DEV SECTION */
+.dev-sec{background:var(--black);padding:36px 20px;position:relative;z-index:5;}
+.dev-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;}
+@media(min-width:680px){.dev-inner{flex-direction:row;text-align:right;}}
+.dev-avatar{width:110px;height:110px;border-radius:50%;border:3px solid var(--lime);box-shadow:4px 4px 0 var(--lime);overflow:hidden;flex-shrink:0;}
+.dev-avatar img{width:100%;height:100%;object-fit:cover;}
+.dev-content{flex:1;}
+.dev-badge{background:var(--lime);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:2px;
+  padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+.dev-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,6vw,40px);color:var(--white);line-height:1;margin-bottom:6px;}
+.dev-name span{color:var(--lime);}
+.dev-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:14px;}
+.dev-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;justify-content:center;}
+@media(min-width:680px){.dev-tags{justify-content:flex-start;}}
+.dev-tag{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.65);font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:1.5px;padding:4px 12px;border-radius:4px;}
+.dev-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+@media(min-width:680px){.dev-btns{justify-content:flex-start;}}
+.dev-btn-a{background:var(--lime);color:var(--black);font-weight:900;font-family:'Cairo',sans-serif;font-size:14px;
+  padding:12px 22px;border-radius:8px;border:none;cursor:pointer;}
+.dev-btn-b{background:transparent;color:var(--white);font-weight:700;font-family:'Cairo',sans-serif;font-size:14px;
+  padding:12px 22px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.25);cursor:pointer;}
+.dev-quote{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;
+  padding:16px 20px;font-size:13px;color:rgba(255,255,255,0.55);line-height:1.8;margin-top:16px;max-width:480px;
+  position:relative;text-align:center;}
+
+/* SUGGEST */
+.suggest-sec{padding:32px 16px;position:relative;z-index:5;}
+.suggest-box{background:var(--black);border-radius:16px;border:2.5px solid var(--black);box-shadow:var(--card-shadow-lg);
+  padding:28px 20px;max-width:600px;margin:0 auto;}
+.suggest-box h2{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--lime);margin-bottom:8px;text-align:center;}
+.suggest-box p{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.8;text-align:center;margin-bottom:20px;}
+.suggest-ta{width:100%;min-height:120px;padding:14px;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);
+  color:#fff;font-family:'Cairo',sans-serif;font-size:15px;resize:vertical;outline:none;direction:rtl;}
+.suggest-ta::placeholder{color:rgba(255,255,255,0.4);}
+.suggest-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.sug-btn{background:var(--lime);color:var(--black);font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:15px;padding:13px 22px;border-radius:8px;border:none;cursor:pointer;flex:1;}
+.sug-btn-sec{background:transparent;color:rgba(255,255,255,0.5);font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:14px;padding:13px 18px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.15);cursor:pointer;}
+
+/* NOTIFY BAR */
+.notify{background:linear-gradient(135deg,var(--orange),#FF8C00);color:#fff;text-align:center;
+  padding:14px 20px;font-size:14px;font-weight:800;direction:rtl;position:relative;z-index:10;
+  border-top:2px solid var(--black);border-bottom:2px solid var(--black);}
+.notify a{color:var(--lime);font-weight:900;cursor:pointer;text-decoration:underline;}
+
+/* FOOTER */
+.footer{background:#0a0a0a;color:rgba(255,255,255,0.3);text-align:center;padding:16px;
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;position:relative;z-index:10;}
+.footer span{color:var(--lime);}
+
+/* FLOATING WA */
+.wa-float{position:fixed;bottom:100px;left:20px;z-index:200;background:#25D366;color:#fff;
+  width:54px;height:54px;border-radius:50%;border:2.5px solid var(--black);box-shadow:3px 3px 0 var(--black);
+  display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;text-decoration:none;}
+.wa-float:active{transform:scale(0.95);}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:300;
+  align-items:center;justify-content:center;padding:16px;}
+.modal.open{display:flex;}
+.modal-box{background:var(--bg);border:2.5px solid var(--black);border-radius:14px;
+  max-width:95vw;max-height:92vh;overflow:hidden;box-shadow:8px 8px 0 var(--black);
+  display:flex;flex-direction:column;width:100%;max-width:560px;}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+  border-bottom:2px solid var(--black);background:var(--white);}
+.modal-hdr-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--black);}
+.modal-close{background:none;border:none;font-size:28px;cursor:pointer;color:var(--orange);line-height:1;padding:0;}
+.modal-body{flex:1;overflow-y:auto;padding:20px;}
+
+/* CHANNEL CARD */
+.ch-card{max-width:440px;margin:0 auto;background:var(--white);border:2px solid var(--black);
+  border-radius:12px;padding:24px 20px;box-shadow:4px 4px 0 var(--black);text-align:center;}
+.ch-img{width:100px;height:100px;margin:0 auto 16px;border-radius:50%;overflow:hidden;
+  border:3px solid #25D366;box-shadow:0 0 0 3px var(--black);}
+.ch-img img{width:100%;height:100%;object-fit:cover;}
+.ch-name{font-family:'Cairo',sans-serif;font-weight:900;font-size:22px;color:var(--black);margin-bottom:10px;}
+.ch-desc{font-size:14px;color:#666;line-height:1.8;margin-bottom:20px;direction:rtl;}
+.ch-btn{background:#25D366;color:#fff;border:2px solid var(--black);border-radius:10px;
+  padding:15px 30px;font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;
+  cursor:pointer;box-shadow:3px 3px 0 var(--black);text-decoration:none;display:inline-block;}
+
+/* BOTTOM NAV (mobile) */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:var(--black);border-top:2px solid var(--lime);
+  display:grid;grid-template-columns:repeat(4,1fr);}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;
+  cursor:pointer;border:none;background:none;color:rgba(255,255,255,0.5);font-family:'Cairo',sans-serif;font-size:10px;}
+.bnav-item.active{color:var(--lime);}
+.bnav-icon{font-size:20px;line-height:1;}
+@media(min-width:640px){.bottom-nav{display:none!important;}}
+
+/* BODY PADDING for bottom nav on mobile */
+@media(max-width:639px){body{padding-bottom:70px;}}
+
+/* DESKTOP hover effects */
+@media(min-width:640px){
+  .btn-lime:hover{transform:translate(-2px,-2px);box-shadow:var(--card-shadow-lg);}
+  .btn-orange:hover{transform:translate(-2px,-2px);box-shadow:var(--card-shadow-lg);}
+  .gbtn-main:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--lime);}
+  .gbtn-sec:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--black);}
+}
+
+/* Utility */
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- MARQUEE (sticky top) -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span class="mg">🎮 AL LORD STORE</span><span>•</span>
+    <span>شحن العاب</span><span class="mo">⚡ قريباً</span><span>•</span>
+    <span>FREE FIRE</span><span>•</span><span class="mg">PUBG</span><span>•</span>
+    <span>حسابات مميزة</span><span class="mo">🎁</span><span>•</span>
+    <span>فلسطين حرة 🇵🇸</span><span>•</span>
+    <span class="mg">🎮 AL LORD STORE</span><span>•</span>
+    <span>شحن العاب</span><span class="mo">⚡ قريباً</span><span>•</span>
+    <span>FREE FIRE</span><span>•</span><span class="mg">PUBG</span><span>•</span>
+    <span>حسابات مميزة</span><span class="mo">🎁</span><span>•</span>
+    <span>فلسطين حرة 🇵🇸</span><span>•</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-right">
+    <a href="https://wa.me/201063006506" target="_blank" class="nav-wa">واتساب</a>
+  </div>
+  <a class="logo" href="#">
+    <div class="logo-icon">🎮</div>
+    AL LORD STORE
+  </a>
+  <div class="nav-badge">2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="launch-badge">⚡ الإطلاق الرسمي قادم</div>
+  <div class="hero-title">
+    <div>AL LORD</div>
+    <div class="hi">STORE</div>
+    <div class="ou">IS COMING</div>
+  </div>
+  <p class="hero-sub">وجهتك الأولى لشحن الألعاب، الحسابات المميزة، وخدمات النخبة.<br>سرعة · أمان · احترافية.</p>
+
+  <div class="cd-wrap">
+    <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-label">DAYS</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-label">HRS</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-label">MIN</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-label">SEC</span></div>
+  </div>
+
+  <div class="cta-row">
+    <button class="btn-lime" onclick="openM('channel-modal')">📢 تابع القناة</button>
+    <button class="btn-orange" onclick="openM('preview-modal')">📸 معاينة الموقع</button>
+  </div>
+
+
+</div>
+
+
+
+<!-- NOTIFY -->
+<div class="notify">
+  تابع قناتنا على واتساب لتكون <a onclick="openM('channel-modal')">أول المجربين 🤩</a>
+</div>
+
+<!-- PREVIEW SECTION -->
+<div class="preview-sec" id="preview-sec">
+  <div class="sec-head" style="margin-bottom:20px;">
+    <div class="sec-title" style="color:#fff;">معاينة <span>الموقع</span></div>
+    <p class="sec-sub" style="color:rgba(255,255,255,0.45);">لمحة من واجهة المتجر</p>
+  </div>
+  <div class="preview-switch">
+    <button class="psw-btn active" onclick="setPreview('pv-a',this)">الصورة الأولى</button>
+    <button class="psw-btn" onclick="setPreview('pv-b',this)">الصورة الثانية</button>
+  </div>
+  <div class="preview-frame">
+    <img id="pv-a" src="preview.jpg" class="active" alt="Preview 1">
+    <img id="pv-b" src="preview2.jpg" alt="Preview 2">
+  </div>
+</div>
+
+<!-- SUGGEST -->
+<div class="suggest-sec">
+  <div class="suggest-box">
+    <h2>أرسل اقتراحك</h2>
+    <p>هل لديك فكرة أو اقتراح؟ اتركها لنا وسنرد عليك عبر واتساب مباشرة.</p>
+    <textarea class="suggest-ta" id="sug-txt" placeholder="اكتب اقتراحك هنا..."></textarea>
+    <div class="suggest-actions">
+      <button class="sug-btn" onclick="sendSug()">إرسال عبر واتساب</button>
+      <button class="sug-btn-sec" onclick="document.getElementById('sug-txt').value=''">مسح</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEV SECTION -->
+<div class="dev-sec">
+  <div class="dev-inner">
+    <div class="dev-avatar">
+      <img src="dev-avatar.jpg" alt="Abdullah Mustafa">
+    </div>
+    <div class="dev-content">
+      <div class="dev-badge">المؤسس والمطور</div>
+      <div class="dev-name">ABDULLAH<br><span>MUSTAFA</span></div>
+      <p class="dev-desc">عبدالله مصطفى — المعروف بـ اللورد — مطور Frontend محترف. الموقع استعداد لما هو قادم، وما هو قادم أفضل. ®AL LORD STORE</p>
+      <div class="dev-tags">
+        <span class="dev-tag">HARDCORE GAMER</span>
+        <span class="dev-tag">ENTREPRENEUR</span>
+        <span class="dev-tag">FRONTEND DEV</span>
+      </div>
+      <div class="dev-btns">
+        <button class="dev-btn-a" onclick="window.open('https://wa.me/201063006506')">تواصل مع المطور</button>
+        <button class="dev-btn-b" onclick="window.open('https://www.facebook.com/share/p/Lq6B2VLD9VrqaRqU/?mibextid=oFDknk')">بروفايل المطور</button>
+      </div>
+      <div class="dev-quote">فلسطين حرة باذن الله | اللهم إني أستودعك بيت المقدس وأهل القُدس وكُل فلسطين 🇵🇸</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">AL LORD STORE © 2026 — <span>Abdullah Mustafa Saber</span> — جميع الحقوق محفوظة</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/201063006506" target="_blank" class="wa-float" aria-label="واتساب">💬</a>
+
+<!-- BOTTOM NAV (mobile only) -->
+<nav class="bottom-nav" id="bnav">
+  <button class="bnav-item active" onclick="scrollTo({top:0,behavior:'smooth'});setBnav(this)">
+    <span class="bnav-icon">🏠</span><span>الرئيسية</span>
+  </button>
+  <button class="bnav-item" onclick="openM('channel-modal');setBnav(this)">
+    <span class="bnav-icon">🎮</span><span>القناة</span>
+  </button>
+  <button class="bnav-item" onclick="openM('channel-modal');setBnav(this)">
+    <span class="bnav-icon">📢</span><span>القناة</span>
+  </button>
+  <button class="bnav-item" onclick="scrollTo({top:document.querySelector('.suggest-sec').offsetTop-60,behavior:'smooth'});setBnav(this)">
+    <span class="bnav-icon">💡</span><span>اقتراح</span>
+  </button>
+</nav>
+
+<!-- MODAL: PREVIEW -->
+<div class="modal" id="preview-modal" onclick="if(event.target===this)closeM('preview-modal')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <span class="modal-hdr-title">📸 معاينة الموقع</span>
+      <button class="modal-close" onclick="closeM('preview-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="preview-switch" style="margin-bottom:14px;">
+        <button class="psw-btn active" onclick="setMPreview('mpv-a',this)">الصورة الأولى</button>
+        <button class="psw-btn" onclick="setMPreview('mpv-b',this)">الصورة الثانية</button>
+      </div>
+      <div class="preview-frame">
+        <img id="mpv-a" src="preview.jpg" class="active" alt="Preview 1">
+        <img id="mpv-b" src="preview2.jpg" alt="Preview 2">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CHANNEL -->
+<div class="modal" id="channel-modal" onclick="if(event.target===this)closeM('channel-modal')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <span class="modal-hdr-title">📢 قناة AL LORD STORE</span>
+      <button class="modal-close" onclick="closeM('channel-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="ch-card">
+        <div class="ch-img" style="background:#25D366;">
+          <img src="WhatsApp_profile.jpg" alt="AL LORD STORE" onerror="this.style.display='none'">
+        </div>
+        <div class="ch-name">AL LORD STORE</div>
+        <p class="ch-desc">تابع قناتنا للحصول على جميع التحديثات والعروض الحصرية 🎁<br><br>كن من أول المجربين واحصل على تجربة خاصة قبل الإطلاق الرسمي! ⭐</p>
+        <a href="https://whatsapp.com/channel/0029VbCG5Pa6RGJHa1kHmD1V" target="_blank" class="ch-btn">✓ متابعة القناة الآن</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// COUNTDOWN
+const launch=new Date();launch.setDate(launch.getDate()+20);launch.setHours(0,0,0,0);
+function pad(n){return String(n).padStart(2,'0');}
+function tick(){
+  const d=launch-new Date();if(d<=0)return;
+  document.getElementById('cd-d').textContent=pad(Math.floor(d/86400000));
+  document.getElementById('cd-h').textContent=pad(Math.floor((d%86400000)/3600000));
+  document.getElementById('cd-m').textContent=pad(Math.floor((d%3600000)/60000));
+  document.getElementById('cd-s').textContent=pad(Math.floor((d%60000)/1000));
+}
+tick();setInterval(tick,1000);
+
+// MODALS
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+
+// PREVIEW SWITCHERS
+function setPreview(id,btn){
+  document.querySelectorAll('.preview-frame img').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.preview-switch .psw-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function setMPreview(id,btn){
+  document.querySelectorAll('#preview-modal .preview-frame img').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('#preview-modal .psw-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// SUGGESTION
+function sendSug(){
+  const t=document.getElementById('sug-txt').value.trim();
+  if(!t){alert('برجاء كتابة اقتراح قبل الإرسال.');return;}
+  window.open('https://wa.me/201063006506?text='+encodeURIComponent('اقتراح من الزائر: '+t),'_blank');
+}
+
+// BOTTOM NAV
+function setBnav(el){
+  document.querySelectorAll('.bnav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// SHOW bottom nav only on mobile
+function checkNav(){
+  document.getElementById('bnav').style.display=window.innerWidth<640?'grid':'none';
+}
+checkNav();window.addEventListener('resize',checkNav);
+</script>
+</body>
+</html>
